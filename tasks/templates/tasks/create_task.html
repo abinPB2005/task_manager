@@ -12,7 +12,12 @@
         {{ form.as_p }}
 
         <button type="submit">Save Task</button>
+        <br>
 
+
+    </form>
+    <form action="{% url 'task_list' %}">
+        <button>Cancel</button>
     </form>
 </body>
 </html>

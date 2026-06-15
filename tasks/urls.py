@@ -8,13 +8,16 @@ urlpatterns = [
     path('',task_list,name='task_list'),
     path('create/',create_task,name='create_task'),
     path('update/',update_task,name='update_task'),
-    path('delete/',delete_task,name='delete_task'),
+    path('delete/<int:task_id>/',delete_task,name='delete_task'),
 
 
     path('register/',register,name='register'),
     path('login/',user_login,name='user_login'),
     path('logout/',user_logout,name='user_logout'),
     path('dashboard/',dashboard,name='dashboard'),
+    path('complete/<int:task_id>/',complete_task,name='complete_task'),
+
+
 
 
 

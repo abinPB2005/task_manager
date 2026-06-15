@@ -23,19 +23,52 @@
     </select>
 
     <button type="submit">filter</button>
-    
-</form>
+   
+   </form>
+   
+<form action="/create/" method="get">
+    <button class="create">Create New Task</button>
 
+</form>   
+
+<form action="/dashboard/" method="get">
+    <button>Your Dashboard</button>
+</form>
+  
 {% for task in tasks %}
-<h3>{{ task.title }}</h3>
+<h3>{{ task.title }}
+
+    {% if not task.completed %}
+ 
+    <a href="{% url 'complete_task' task.id %}">
+        Mark Complete
+    </a>
+   
+    &nbsp;&nbsp;&nbsp;
+
+    
+    <a href="{% url 'delete_task' task.id %}">
+        Delete</a>
+   
+
+     {% else %}
+        ✅
+{% endif %}
+</h3>
 <p>{{ task.description }}</p>
-{% endfor %}
+
 {% if task.attachment %}
  <a href="{{ task.attachment.url }}">
     Download FIle
  </a>
  <img src="{{ task.attachment.url }}" width="300">
  {% endif %}
+
+ 
+
+ {% endfor %}
+
+ 
 
 
 </body>   
