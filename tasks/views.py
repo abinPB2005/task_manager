@@ -1,4 +1,4 @@
-from django.shortcuts import render , redirect
+from django.shortcuts import render , redirect, get_object_or_404
 from .forms import TaskForm
 from .models import Task
 from .forms import RegisterForm
@@ -10,6 +10,7 @@ from django.contrib.auth.decorators import login_required\
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
 from .serializers import Taskserializers
+
 
 
 
@@ -82,8 +83,8 @@ def update_task(request):
 
    return render(request,'task/update_task.html',{'form':form})
 
-def delete_task(request):
-   task = Task.objects.get(id=id)
+def delete_task(request,task_id):
+   task = Task.objects.get(id=task_id)
    task.delete()
    return redirect('task_list')
 
@@ -136,7 +137,7 @@ def dashboard(request):
    higher_priority_tasks = Task.objects.filter(priority = 'High').count()
 
    context = {
-      'tatal_tasks': tatal_tasks,
+      'total_tasks': tatal_tasks,
       'completed_tasks': completed_tasks,
       'pending_tasks':pending_tasks,
       'higher_priority_tasks':higher_priority_tasks,
@@ -146,6 +147,13 @@ def dashboard(request):
    return render(request,'tasks/dashboard.html',context)
 
 
+def complete_task(request,task_id):
+   task = get_object_or_404(Task,id=task_id)
+
+   task.completed=True
+   task.save()
+
+   return redirect('task_list')
 
 
 
